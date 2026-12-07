@@ -18,3 +18,6 @@ export const DEFAULT_GROOVE = 0.5;
 export const SPOTIFY_CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID?.trim() ?? '';
 
 export const REPO_URL = 'https://github.com/Thiago-whatever/hit-radar';
+
+/** Hash that opens the slide deck; `#/presentation/3` opens slide 3. */
+export const PRESENTATION_HASH = '#/presentation';

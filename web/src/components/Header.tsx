@@ -1,4 +1,4 @@
-import { REPO_URL } from '../config';
+import { PRESENTATION_HASH, REPO_URL } from '../config';
 import { LogoMark } from './icons';
 import './Header.css';
 
@@ -24,6 +24,9 @@ export function Header({ spotify }: HeaderProps) {
             Connect Spotify
           </button>
         ) : null}
+        <a className="header__link" href={`${PRESENTATION_HASH}/1`}>
+          Presentation
+        </a>
         <a className="header__link" href={REPO_URL} target="_blank" rel="noreferrer">
           GitHub
         </a>
