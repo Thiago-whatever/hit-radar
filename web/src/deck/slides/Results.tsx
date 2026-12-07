@@ -54,36 +54,38 @@ export function ResultsSlide() {
       </Reveal>
       <Reveal i={4} className="panel fix">
         <h3 className="panel__title">Head v2: harder training pairs</h3>
-        <div
-          className="mix"
-          role="img"
-          aria-label="Training pairs: 40 percent degraded copies, 30 percent same artist, 30 percent clean slices"
-        >
-          {MIX.map(([label, share, color], i) => (
-            <m.div
-              key={label}
-              className="mix__seg"
-              style={{ background: color }}
-              initial={false}
-              animate={{ flexGrow: active ? share : 0 }}
-              transition={{ delay: 0.5 + i * 0.15, duration: 0.8 }}
-            >
-              <span>{share}%</span>
-            </m.div>
-          ))}
-        </div>
-        <ul className="mix__legend">
-          {MIX.map(([label, , color]) => (
-            <li key={label}>
-              <i style={{ background: color }} />
-              {label}
-            </li>
-          ))}
-        </ul>
         <p className="panel__text">
           Batches are grouped by tempo so tempo cannot separate songs. Model and blend are chosen on
           validation; test numbers are reported once.
         </p>
+        <div className="fix__visual">
+          <div
+            className="mix"
+            role="img"
+            aria-label="Training pairs: 40 percent degraded copies, 30 percent same artist, 30 percent clean slices"
+          >
+            {MIX.map(([label, share, color], i) => (
+              <m.div
+                key={label}
+                className="mix__seg"
+                style={{ background: color }}
+                initial={false}
+                animate={{ flexGrow: active ? share : 0 }}
+                transition={{ delay: 0.5 + i * 0.15, duration: 0.8 }}
+              >
+                <span>{share}%</span>
+              </m.div>
+            ))}
+          </div>
+          <ul className="mix__legend">
+            {MIX.map(([label, , color]) => (
+              <li key={label}>
+                <i style={{ background: color }} />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Reveal>
     </SlideFrame>
   );

@@ -1,4 +1,5 @@
-import { PRESENTATION_HASH, REPO_URL } from '../config';
+import { REPO_URL } from '../config';
+import { PRESENTATION_PATH, route } from '../router';
 import { LogoMark } from './icons';
 import './Header.css';
 
@@ -24,7 +25,7 @@ export function Header({ spotify }: HeaderProps) {
             Connect Spotify
           </button>
         ) : null}
-        <a className="header__link" href={PRESENTATION_HASH}>
+        <a className="header__link" href={PRESENTATION_PATH} onClick={route}>
           Presentation
         </a>
         <a className="header__link" href={REPO_URL} target="_blank" rel="noreferrer">

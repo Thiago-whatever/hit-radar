@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import '../styles/tailwind.css';
 import { LogoMark } from '../components/icons';
+import { go, HOME_PATH, route } from '../router';
 import { NavContext, SlideProvider } from './SlideKit';
 import { SLIDES } from './slides';
 import { useDeck } from './useDeck';
@@ -9,10 +10,8 @@ import './deck.css';
 import './slides.css';
 
 const exit = () => {
-  window.location.hash = '';
+  go(HOME_PATH);
 };
-
-const pad = (n: number) => String(n).padStart(2, '0');
 
 /** The presentation: one full-screen slide at a time, moved with keys, wheel, swipe or the rail. */
 export default function Deck() {
@@ -24,7 +23,7 @@ export default function Deck() {
   return (
     <div className="deck" role="region" aria-roledescription="carousel" aria-label="Presentation">
       <div className="deck__bar">
-        <a className="deck__brand" href="#/">
+        <a className="deck__brand" href={HOME_PATH} onClick={route}>
           <LogoMark width={20} height={20} />
           Beat Recommender
         </a>
@@ -71,9 +70,6 @@ export default function Deck() {
 
       <div className="deck__controls">
         <span className="deck__hint mono">Space · Enter · ↓ next</span>
-        <span className="deck__count mono">
-          {pad(index + 1)} / {pad(SLIDES.length)}
-        </span>
       </div>
     </div>
   );

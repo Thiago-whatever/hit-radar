@@ -175,8 +175,34 @@ a {
   }
 }
 
+/* The brand is the same element on both pages, so it stays put while everything else fades. */
+.header__brand,
+.deck__brand {
+  view-transition-name: brand;
+}
+
 /* Page-to-page cross-fade between the demo and the presentation. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Show only the new brand, instantly: no fade, so it never dips or flickers. */
+  ::view-transition-group(brand) {
+    animation: none;
+  }
+
+  ::view-transition-old(brand) {
+    animation: brand-hide 1ms forwards;
+  }
+
+  @keyframes brand-hide {
+    to {
+      opacity: 0;
+    }
+  }
+
+  ::view-transition-new(brand) {
+    animation: none;
+    opacity: 1;
+  }
+
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.7s;

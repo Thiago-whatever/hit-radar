@@ -1,6 +1,5 @@
 /* Slide-specific layouts. Shared pieces (frame, panels, stats) live in deck.css. */
 .slide__title em {
-  color: var(--color-signal-teal);
   font-style: normal;
 }
 
@@ -139,10 +138,6 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 8px;
-}
-
-.compare--hot {
-  box-shadow: inset 0 0 0 1px rgb(2 184 204 / 45%);
 }
 
 .art {
@@ -477,8 +472,11 @@
 /* ---------- Model ---------- */
 .model {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: clamp(10px, 2.4dvh, 22px);
-  align-content: center;
+  height: 100%;
+  max-height: 560px;
+  align-self: center;
 }
 
 .model__steps {
@@ -559,6 +557,12 @@
 
 /* ---------- Results ---------- */
 .fix {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.fix__visual {
   display: grid;
   align-content: center;
   gap: 12px;
@@ -766,14 +770,15 @@
 
 /* ---------- Model signal path ---------- */
 .signalpanel {
+  display: grid;
+  overflow: hidden;
   padding: clamp(8px, 1.6dvh, 16px) clamp(8px, 1.6vw, 20px);
 }
 
 .signal {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 24dvh;
+  height: 100%;
 }
 
 .signal__arrow {
@@ -843,8 +848,21 @@
     grid-auto-rows: minmax(0, 1fr);
   }
 
-  .trio .panel__text {
-    display: none;
+  /* Stacked: each panel becomes a row, words on the left and the chart on the right. */
+  .trio .chartpanel {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .trio .chartpanel > .chartbox {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .trio .chartpanel > .panel__title,
+  .trio .chartpanel > .panel__text {
+    grid-column: 1;
   }
 
   .obstacles {
@@ -1348,4 +1366,34 @@
 
 .closing__note p {
   font-size: clamp(13px, 2.2dvh, 17px);
+}
+
+.try {
+  grid-template-rows: minmax(0, 1fr);
+  display: grid;
+  align-items: center;
+}
+
+.try__block {
+  display: grid;
+  gap: clamp(10px, 2.4dvh, 20px);
+  justify-items: start;
+}
+
+.try .slide__title {
+  font-size: clamp(28px, min(6.4vw, 8dvh), 64px);
+}
+
+.try .slide__lede {
+  display: block;
+  font-size: clamp(15px, min(2.2vw, 2.8dvh), 20px);
+}
+
+.try__cta {
+  margin-top: clamp(8px, 2.4dvh, 20px);
+}
+
+.try__cta .btn {
+  padding-block: 14px;
+  font-size: clamp(15px, 2.4dvh, 18px);
 }

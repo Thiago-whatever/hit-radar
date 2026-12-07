@@ -11,7 +11,7 @@ interface State {
 
 type Action = { to: number } | { by: number };
 
-/** Slide state, plus keyboard, wheel and swipe navigation, and the `#/presentation/N` URL. */
+/** Slide state, plus keyboard, wheel and swipe navigation. */
 export function useDeck(count: number, onExit: () => void) {
   const [state, dispatch] = useReducer(
     (s: State, action: Action): State => {

@@ -98,7 +98,7 @@ export function GoalSlide() {
           Matches a known recording. It cannot help with a song it has not indexed.
         </p>
       </Reveal>
-      <Reveal i={4} className="panel compare compare--hot">
+      <Reveal i={4} className="panel compare">
         <h3 className="panel__title">Similarity search: the ten nearest songs</h3>
         <NeighboursArt />
         <p className="panel__text">
