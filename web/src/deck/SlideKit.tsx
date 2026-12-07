@@ -5,9 +5,11 @@ interface SlideState {
   active: boolean;
   /** 0 until the slide is first shown, then +1 on every visit. */
   visit: number;
+  /** 1-based position in the deck. */
+  number: number;
 }
 
-const SlideContext = createContext<SlideState>({ active: false, visit: 0 });
+const SlideContext = createContext<SlideState>({ active: false, visit: 0, number: 0 });
 
 /** Lets a slide send the viewer to another slide by id. */
 // eslint-disable-next-line react-refresh/only-export-components -- tiny context that belongs next to its hook
@@ -55,11 +57,14 @@ interface SlideFrameProps {
 
 /** The shared slide layout: a small label, a headline, an optional line, then the visual. */
 export function SlideFrame({ kicker, title, lede, children, layout = 'split' }: SlideFrameProps) {
+  const { number } = useSlide();
   return (
     <div className="slide__inner">
       <header className="slide__head">
         <Reveal>
-          <p className="slide__kicker mono">{kicker}</p>
+          <p className="slide__kicker mono">
+            {String(number).padStart(2, '0')} · {kicker}
+          </p>
         </Reveal>
         <Reveal i={1}>
           <h2 className="slide__title">{title}</h2>

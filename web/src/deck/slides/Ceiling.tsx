@@ -12,7 +12,7 @@ const popularity = [
 export function CeilingSlide() {
   return (
     <SlideFrame
-      kicker="05 · What metadata can do"
+      kicker="What metadata can do"
       title="Spotify's nine audio numbers give a real signal, then hit a ceiling"
       lede="That ceiling is why we went for the audio itself."
     >
@@ -26,7 +26,6 @@ export function CeilingSlide() {
               series={[{ key: 'rho', color: 'var(--chart-1)' }]}
               ratio={ratio}
               horizontal
-              labelSpace={132}
             />
           )}
         </ChartBox>

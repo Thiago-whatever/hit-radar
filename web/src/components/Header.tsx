@@ -24,7 +24,7 @@ export function Header({ spotify }: HeaderProps) {
             Connect Spotify
           </button>
         ) : null}
-        <a className="header__link" href={`${PRESENTATION_HASH}/1`}>
+        <a className="header__link" href={PRESENTATION_HASH}>
           Presentation
         </a>
         <a className="header__link" href={REPO_URL} target="_blank" rel="noreferrer">

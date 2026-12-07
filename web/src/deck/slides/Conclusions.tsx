@@ -30,7 +30,7 @@ const COLUMNS = [
 export function ConclusionsSlide() {
   return (
     <SlideFrame
-      kicker="14 · Conclusions"
+      kicker="Conclusions"
       title="Sounding alike is learnable, and measuring it is the hard part"
       layout="stack"
     >
@@ -46,14 +46,6 @@ export function ConclusionsSlide() {
           </Reveal>
         ))}
       </div>
-      <Reveal i={6} className="outro">
-        <a className="btn btn--primary" href="#/">
-          Open the demo
-        </a>
-        <p className="outro__text mono">
-          Data: embeat · GigaMIDI · MSD / LMD · Genius · Deezer · MERT, CLAP
-        </p>
-      </Reveal>
     </SlideFrame>
   );
 }

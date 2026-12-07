@@ -14,7 +14,7 @@ export function CrawlerSlide() {
   const { active } = useSlide();
   return (
     <SlideFrame
-      kicker="07 · The crawler"
+      kicker="The crawler"
       title="From a Spotify ID to an audio file: ISRC as the bridge"
       layout="stack"
     >

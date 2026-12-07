@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useReducer } from 'react';
-import { PRESENTATION_HASH } from '../config';
 
 const WHEEL_LOCK_MS = 800;
 const SWIPE_PX = 50;
@@ -11,11 +10,6 @@ interface State {
 }
 
 type Action = { to: number } | { by: number };
-
-function readIndex(count: number) {
-  const match = /^#\/presentation\/(\d+)/.exec(window.location.hash);
-  return Math.min(Math.max(match ? Number(match[1]) - 1 : 0, 0), count - 1);
-}
 
 /** Slide state, plus keyboard, wheel and swipe navigation, and the `#/presentation/N` URL. */
 export function useDeck(count: number, onExit: () => void) {
@@ -29,10 +23,7 @@ export function useDeck(count: number, onExit: () => void) {
       return { index, visits };
     },
     undefined,
-    (): State => {
-      const index = readIndex(count);
-      return { index, visits: Array.from({ length: count }, (_, i) => (i === index ? 1 : 0)) };
-    },
+    (): State => ({ index: 0, visits: Array.from({ length: count }, (_, i) => (i === 0 ? 1 : 0)) }),
   );
 
   const goTo = useCallback((to: number) => {
@@ -46,19 +37,6 @@ export function useDeck(count: number, onExit: () => void) {
   }, []);
 
   const { index } = state;
-  useEffect(() => {
-    window.history.replaceState(null, '', `${PRESENTATION_HASH}/${index + 1}`);
-  }, [index]);
-
-  useEffect(() => {
-    const onHash = () => {
-      if (window.location.hash.startsWith(PRESENTATION_HASH)) dispatch({ to: readIndex(count) });
-    };
-    window.addEventListener('hashchange', onHash);
-    return () => {
-      window.removeEventListener('hashchange', onHash);
-    };
-  }, [count]);
 
   useEffect(() => {
     let lockedUntil = 0;

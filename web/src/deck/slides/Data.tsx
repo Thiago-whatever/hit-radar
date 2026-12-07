@@ -7,7 +7,7 @@ const years = byYear.map((d) => ({ date: new Date(d.year, 0, 1), share: d.share 
 export function DataSlide() {
   return (
     <SlideFrame
-      kicker="02 · The data"
+      kicker="The data"
       title="Embeat: 45 million Spotify tracks, and a very uneven picture"
       lede="A public table of Spotify metadata and audio features. No audio, no lyrics: that is the gap the rest of the project fills."
     >

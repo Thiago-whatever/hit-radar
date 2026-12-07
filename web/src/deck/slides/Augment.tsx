@@ -42,7 +42,7 @@ export function AugmentSlide() {
   const { active } = useSlide();
   return (
     <SlideFrame
-      kicker="06 · Augmenting the data"
+      kicker="Augmenting the data"
       title="Embeat tells us what a song is. We went and got how it sounds."
       lede="The metadata gave us the shortlist; a crawler fetched the audio for it."
     >

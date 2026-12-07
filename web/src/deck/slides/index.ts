@@ -3,6 +3,7 @@ import { ArchitectureSlide } from './Architecture';
 import { AugmentSlide } from './Augment';
 import { AzureSlide } from './Azure';
 import { CeilingSlide } from './Ceiling';
+import { ClosingSlide } from './Closing';
 import { ConclusionsSlide } from './Conclusions';
 import { CrawlerSlide } from './Crawler';
 import { DataSlide } from './Data';
@@ -33,4 +34,5 @@ export const SLIDES: { id: string; title: string; Slide: ComponentType }[] = [
   { id: 'results', title: 'Results', Slide: ResultsSlide },
   { id: 'obstacles', title: 'Obstacles', Slide: ObstaclesSlide },
   { id: 'conclusions', title: 'Conclusions', Slide: ConclusionsSlide },
+  { id: 'closing', title: 'Use of this project', Slide: ClosingSlide },
 ];

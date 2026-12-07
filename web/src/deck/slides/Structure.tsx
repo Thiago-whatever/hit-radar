@@ -17,7 +17,7 @@ const clusters = [
 export function StructureSlide() {
   return (
     <SlideFrame
-      kicker="04 · Structure"
+      kicker="Structure"
       title="The metadata is a continuum, not a set of neat groups"
       lede="PCA shows how many independent directions the data really has. Clustering asks whether natural groups exist at all. Both test whether metadata can define sounding alike."
     >
@@ -48,7 +48,6 @@ export function StructureSlide() {
               series={[{ key: 'share', color: 'var(--chart-3)' }]}
               ratio={ratio}
               horizontal
-              labelSpace={112}
             />
           )}
         </ChartBox>

@@ -5,7 +5,7 @@ import { byGenre, byPopularity, byTempo } from '../stats';
 export function ExploreSlide() {
   return (
     <SlideFrame
-      kicker="03 · Exploratory analysis"
+      kicker="Exploratory analysis"
       title="Hits are rare, tempo clusters at 120, and half the table has no genre"
       layout="stack"
     >
@@ -48,7 +48,6 @@ export function ExploreSlide() {
                 series={[{ key: 'share', color: 'var(--chart-3)' }]}
                 ratio={ratio}
                 horizontal
-                labelSpace={84}
               />
             )}
           </ChartBox>

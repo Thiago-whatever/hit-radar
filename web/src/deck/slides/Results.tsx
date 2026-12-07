@@ -20,7 +20,7 @@ export function ResultsSlide() {
   const { active } = useSlide();
   return (
     <SlideFrame
-      kicker="12 · Results"
+      kicker="Results"
       title="Our first model learned a shortcut. Tempo was too easy to cheat with."
       lede="Two slices of one song always share a tempo, so the head became a tempo detector."
     >

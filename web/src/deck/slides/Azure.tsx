@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '../icons';
 import { ChartBox, Reveal, SlideFrame } from '../SlideKit';
 import { Bars } from '../charts';
 
@@ -9,26 +10,29 @@ const hours = [
   { stage: 'Robustness test', hours: 0.2 },
 ];
 
-const TREE = [
-  ['Resource group', 'msis510'],
-  ['Storage account', 'fundamentalsofml510'],
-  ['Blob container', 'deezer: previews, manifest, embeddings, models'],
-  ['File share', 'work: tracks, crawl checkpoint, logs'],
-  ['Container Instances', 'one resumable crawl job'],
+const TREE: [IconName, string, string][] = [
+  ['folder', 'Resource group', 'msis510'],
+  ['stack', 'Storage account', 'fundamentalsofml510'],
+  ['database', 'Blob container', 'deezer: previews, manifest, embeddings, models'],
+  ['share', 'File share', 'work: tracks, crawl checkpoint, logs'],
+  ['container', 'Container Instances', 'one resumable crawl job'],
 ];
 
 export function AzureSlide() {
   return (
     <SlideFrame
-      kicker="10 · Inside Azure"
+      kicker="Inside Azure"
       title="Cheap, resumable and private by design"
       lede="The whole data side costs a few dollars and one coffee break per stage."
     >
       <Reveal i={3} className="panel tree">
         <h3 className="panel__title">What lives in Azure</h3>
         <ul className="tree__list">
-          {TREE.map(([kind, name]) => (
+          {TREE.map(([icon, kind, name]) => (
             <li key={kind}>
+              <span className="tree__icon">
+                <Icon name={icon} size={22} />
+              </span>
               <span className="mono tree__kind">{kind}</span>
               <span>{name}</span>
             </li>
@@ -50,7 +54,6 @@ export function AzureSlide() {
               series={[{ key: 'hours', color: 'var(--chart-1)' }]}
               ratio={ratio}
               horizontal
-              labelSpace={108}
             />
           )}
         </ChartBox>

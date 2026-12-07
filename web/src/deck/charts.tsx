@@ -22,8 +22,6 @@ interface BarsProps {
   series: Series[];
   ratio: number;
   horizontal?: boolean;
-  /** Left margin for the labels of a horizontal chart. */
-  labelSpace?: number;
   /** Print the value inside each bar when it fits. */
   showValue?: boolean;
   formatValue?: (value: number) => string;
@@ -36,10 +34,11 @@ export function Bars({
   series,
   ratio,
   horizontal = false,
-  labelSpace = 104,
   showValue = false,
   formatValue,
 }: BarsProps) {
+  // Room for the longest category label of a horizontal chart (about 6.6px per character).
+  const labelSpace = Math.ceil(Math.max(...data.map((d) => String(d[x]).length)) * 6.6) + 22;
   return (
     <BarChart
       data={data}
@@ -89,7 +88,7 @@ export function YearArea({
       data={data}
       xDataKey="date"
       aspectRatio={`${ratio} / 1`}
-      margin={{ top: 12, right: 12, bottom: 28, left: 12 }}
+      margin={{ top: 12, right: 24, bottom: 28, left: 24 }}
     >
       <Grid horizontal numTicksRows={4} />
       <Area dataKey={dataKey} fill={color} stroke={color} />

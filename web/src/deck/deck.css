@@ -135,42 +135,8 @@ kbd {
 }
 
 .deck__count {
-  margin-right: 4px;
   color: var(--color-fog);
   font-size: 12px;
-}
-
-.deck__step {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: transparent;
-  box-shadow: var(--inset-border);
-  color: var(--color-mist);
-}
-
-.deck__step:hover:not(:disabled) {
-  color: var(--color-paper);
-  background: var(--color-obsidian);
-}
-
-.deck__step:disabled {
-  opacity: 0.35;
-}
-
-.deck__progress {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 3;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--color-signal-teal),
-    var(--color-iris-violet),
-    var(--color-lavender)
-  );
-  transform-origin: left;
 }
 
 .deck__brand {
@@ -343,4 +309,9 @@ kbd {
   .slide__lede {
     display: none;
   }
+}
+
+/* Charts are for reading, not poking: no hover states or tooltips. */
+.chartbox__inner {
+  pointer-events: none;
 }

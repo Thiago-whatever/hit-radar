@@ -1,4 +1,3 @@
-import { m } from 'motion/react';
 import type { CSSProperties } from 'react';
 import '../styles/tailwind.css';
 import { LogoMark } from '../components/icons';
@@ -17,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** The presentation: one full-screen slide at a time, moved with keys, wheel, swipe or the rail. */
 export default function Deck() {
-  const { index, visits, goTo, next, prev } = useDeck(SLIDES.length, exit);
+  const { index, visits, goTo } = useDeck(SLIDES.length, exit);
   const goToId = (id: string) => {
     goTo(SLIDES.findIndex((s) => s.id === id));
   };
@@ -40,12 +39,13 @@ export default function Deck() {
             <section
               key={id}
               className="slide"
+              data-active={i === index}
               aria-hidden={i !== index}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${SLIDES.length}`}
               inert={i !== index}
             >
-              <SlideProvider value={{ active: i === index, visit: visits[i] ?? 0 }}>
+              <SlideProvider value={{ active: i === index, visit: visits[i] ?? 0, number: i + 1 }}>
                 <Slide />
               </SlideProvider>
             </section>
@@ -74,38 +74,7 @@ export default function Deck() {
         <span className="deck__count mono">
           {pad(index + 1)} / {pad(SLIDES.length)}
         </span>
-        <button
-          type="button"
-          className="deck__step"
-          aria-label="Previous slide"
-          disabled={index === 0}
-          onClick={(e) => {
-            prev();
-            e.currentTarget.blur();
-          }}
-        >
-          ↑
-        </button>
-        <button
-          type="button"
-          className="deck__step"
-          aria-label="Next slide"
-          disabled={index === SLIDES.length - 1}
-          onClick={(e) => {
-            next();
-            e.currentTarget.blur();
-          }}
-        >
-          ↓
-        </button>
       </div>
-
-      <m.div
-        className="deck__progress"
-        aria-hidden="true"
-        animate={{ scaleX: (index + 1) / SLIDES.length }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      />
     </div>
   );
 }

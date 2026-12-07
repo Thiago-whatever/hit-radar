@@ -172,7 +172,7 @@ const STEPS = [
 export function ModelSlide() {
   return (
     <SlideFrame
-      kicker="11 · How the demo works"
+      kicker="How the demo works"
       title="From a few seconds of audio to ten songs that sound alike"
       lede="The Hugging Face Space runs the same encoder that built the catalog, so queries and songs live in one space."
       layout="stack"

@@ -81,7 +81,7 @@ function NeighboursArt() {
 export function GoalSlide() {
   return (
     <SlideFrame
-      kicker="01 · The goal"
+      kicker="The goal"
       title={
         <>
           Shazam tells you <em>which</em> recording it is.

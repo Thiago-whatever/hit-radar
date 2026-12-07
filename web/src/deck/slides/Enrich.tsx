@@ -5,7 +5,7 @@ import { subsetBias } from '../stats';
 export function EnrichSlide() {
   return (
     <SlideFrame
-      kicker="08 · More sources"
+      kicker="More sources"
       title="Lyrics and MIDI add depth, but they are not a random sample"
       lede="Linked by exact title and artist (Genius, Lakh) or by Spotify ID (GigaMIDI)."
     >
