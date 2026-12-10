@@ -54,7 +54,8 @@ export function ConclusionsSlide() {
         </div>
         <Reveal i={6}>
           <p className="verdict__next mono">
-            Next: a blind listening test, artist popularity without the song itself, and release data (singles, videos, playlists).
+            Next: a blind listening test, artist popularity without the song itself, and release
+            data (singles, videos, playlists).
           </p>
         </Reveal>
       </div>
