@@ -1,27 +1,34 @@
 import { Reveal, SlideFrame } from '../SlideKit';
 
-/** Three findings, each led by its number. Limits and caveats live in the appendix (Obstacles). */
+/** Four findings, two per question, each led by its number. Limits and caveats live in the appendix (Obstacles). */
 const FINDINGS = [
   {
-    tag: 'We can hear it',
-    value: '0.22 → 0.48',
+    tag: 'Q1 · Sound alike · The audio speaks for itself',
+    value: '0.25 → 0.57',
     tone: 'teal',
-    head: 'Sound-alikes, found from audio alone',
-    text: 'Top-10 genre agreement on artists the model never heard. And genre is only a rough yardstick: the label belongs to the artist, not the song.',
+    head: 'genre accuracy on unseen artists: Spotify’s 9 numbers → our audio vectors',
+    text: 'We never told the model a genre, yet its map groups hip-hop, Latin, South Asian and ambient on its own. Once we blocked the tempo shortcut, it learned the texture of the sound.',
   },
   {
-    tag: 'Sounding alike isn’t enough',
-    value: '1.3 vs 1.1',
-    tone: 'iris',
-    head: 'hits among a hit’s 10 sound-alikes, vs 10 random songs',
-    text: 'Even on one album: Blank Space 72, its closest match 52. Within an artist, the bigger hits tend to be the louder, more energetic, more danceable ones: small differences, big gaps.',
+    tag: 'Q1 · Sound alike · Genre lines blur',
+    value: '0.48',
+    tone: 'teal',
+    head: 'share of a song’s 10 sound-alikes in its own genre (0.09 by chance)',
+    text: 'Far above chance, yet half of what sounds alike comes from another genre. Artists are not genres: a song’s genre is its artist’s label, and the sound blurs right across it. So don’t stick to your genre: your next favourite song may be somewhere you don’t expect.',
   },
   {
-    tag: 'The name decides',
-    value: '0.91 vs 0.72',
+    tag: 'Q2 · Popular · Sound gets you in the running',
+    value: '0.72',
     tone: 'lavender',
-    head: 'predicting a hit from the artist alone, vs from the sound alone (AUC)',
-    text: 'Covers of hits can sound almost identical to the original and still sit near 1/100. Same sound, different name, different fate.',
+    head: 'AUC predicting a hit from sound alone, across 1.5M songs',
+    text: 'Well above chance (0.5). Within one artist, the bigger songs are louder, more energetic and more danceable: sound is a real signal, not just the artist in disguise.',
+  },
+  {
+    tag: 'Q2 · Popular · Among contenders, the artist leads',
+    value: '0.81 → 0.63',
+    tone: 'lavender',
+    head: 'AUC of sound + year + genre, all songs → songs already in the top 5%',
+    text: 'Once songs already sound like hits, sound stops separating them: real audio adds 0.01, and Blank Space (72) outscores its closest match (52). The artist is the strongest signal we measured (association, not cause). We predicted this before running the models.',
   },
 ] as const;
 
@@ -29,11 +36,11 @@ export function ConclusionsSlide() {
   return (
     <SlideFrame
       kicker="Conclusions"
-      title="Sounding alike gets you found. Your name gets you heard."
+      title="Audio alone finds songs that sound alike. Sounding like a hit doesn’t pick the hit."
       layout="stack"
     >
       <div className="verdict__wrap">
-        <div className="verdict">
+        <div className="verdict" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
           {FINDINGS.map((f, i) => (
             <Reveal key={f.tag} i={2 + i} className={`verdict__card verdict__card--${f.tone}`}>
               <span className="verdict__tag mono">
@@ -45,9 +52,9 @@ export function ConclusionsSlide() {
             </Reveal>
           ))}
         </div>
-        <Reveal i={5}>
+        <Reveal i={6}>
           <p className="verdict__next mono">
-            Next: release data (singles, videos, playlists) and a blind listening test.
+            Next: a blind listening test, artist popularity without the song itself, and release data (singles, videos, playlists).
           </p>
         </Reveal>
       </div>

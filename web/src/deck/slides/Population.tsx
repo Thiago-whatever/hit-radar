@@ -43,7 +43,7 @@ export function PopulationSlide() {
       <Reveal i={4} className="stats stats--col">
         <Stat
           value="0.91 vs 0.72"
-          label="AUC of the artist's popularity alone vs the song's sound alone, all songs"
+          label="AUC of the artist's popularity alone vs the song's sound alone, all songs. The artist score includes the song's own plays, so 0.91 is an upper bound"
         />
         <Stat
           value="0.81 → 0.63"

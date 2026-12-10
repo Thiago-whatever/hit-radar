@@ -255,7 +255,7 @@ export function EdaWordsSlide() {
   return (
     <SlideFrame
       kicker="Exploratory analysis"
-      title="Hits sing about love... and skrrt"
+      title="Love tops hit lyrics... and skrrt"
       lede="Lyrics exist for about 20% of the songs, so this is the English-leaning part of the catalog."
     >
       <Reveal i={3} className="panel chartpanel">
