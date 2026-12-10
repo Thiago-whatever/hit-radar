@@ -7,6 +7,16 @@ export const SPACE_ID = 'akshayaGPT/beat-recommender';
  */
 export const SEARCH_ENABLED = import.meta.env.VITE_SEARCH_ENABLED === 'true';
 
+/**
+ * Optional Hugging Face token for local practice runs (more attempts than the anonymous quota).
+ * Only read by `npm run dev`: in a production build `import.meta.env.DEV` is false, so the token
+ * is never bundled into the public site.
+ */
+export const HF_TOKEN: `hf_${string}` | undefined = (() => {
+  const token = import.meta.env.DEV ? import.meta.env.VITE_HF_TOKEN?.trim() : undefined;
+  return token?.startsWith('hf_') ? (token as `hf_${string}`) : undefined;
+})();
+
 /** The Space rejects clips under 4 s; 10-15 s works best. */
 export const MIN_CLIP_SECONDS = 4;
 export const MAX_CLIP_SECONDS = 30;
