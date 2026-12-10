@@ -6,6 +6,7 @@ export function GemsSlide() {
   const [played, match] = earPair.songs;
   return (
     <SlideFrame
+      methods={['Nearest-neighbour search', 'Random baseline', 'Case study']}
       kicker="Heard alike? · Is it just our ear?"
       title="Sounding like a hit doesn’t make you one, not even on the same album."
       lede="Blank Space and All You Had To Do Was Stay: same artist, same album (1989), same producers. We heard them as alike before we built anything. The model agrees."

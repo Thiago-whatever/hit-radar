@@ -5,6 +5,12 @@ import { hitPopulation } from '../stats';
 export function PopulationSlide() {
   return (
     <SlideFrame
+      methods={[
+        'Gradient boosting',
+        'Cross-validation grouped by artist',
+        'AUC',
+        'Top-5% subgroup',
+      ]}
       kicker="Heard alike? · All of Embeat"
       title="Across all songs, sound matters somewhat. The artist matters more."
       lede="1.5 million random Embeat songs. A hit is the top 1% of popularity within its decade. Gradient boosting, cross-validation with whole artists held out."

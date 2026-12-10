@@ -12,6 +12,7 @@ const popularity = [
 export function CeilingSlide() {
   return (
     <SlideFrame
+      methods={['Spearman correlation', 'Nearest neighbours', 'AUC']}
       kicker="What metadata can do"
       title="Spotify's nine audio numbers barely predict popularity"
       lede="A first hint from the metadata alone (400K-track sample). Later we test the same thing with the real audio."

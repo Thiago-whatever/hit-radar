@@ -172,6 +172,13 @@ const STEPS = [
 export function ModelSlide() {
   return (
     <SlideFrame
+      methods={[
+        'Contrastive head',
+        'Cosine similarity',
+        'FAISS nearest neighbours',
+        'Tempo re-rank',
+        'Song recognition (AudD)',
+      ]}
       kicker="How the demo works"
       title="From a few seconds of audio to ten songs that sound alike"
       lede="The Hugging Face Space runs the same encoder that built the catalog. If song recognition (AudD) names your song, its stored vectors are used and it is never recommended back."
