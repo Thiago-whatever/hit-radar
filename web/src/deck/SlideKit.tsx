@@ -53,10 +53,19 @@ interface SlideFrameProps {
   children: ReactNode;
   /** `split` puts two columns side by side on wide screens, `stack` always stacks them. */
   layout?: 'split' | 'stack' | 'single';
+  /** Names of the methods used on this slide, shown as small tags under the headline. */
+  methods?: readonly string[];
 }
 
 /** The shared slide layout: a small label, a headline, an optional line, then the visual. */
-export function SlideFrame({ kicker, title, lede, children, layout = 'split' }: SlideFrameProps) {
+export function SlideFrame({
+  kicker,
+  title,
+  lede,
+  children,
+  layout = 'split',
+  methods,
+}: SlideFrameProps) {
   const { number } = useSlide();
   return (
     <div className="slide__inner">
@@ -72,6 +81,17 @@ export function SlideFrame({ kicker, title, lede, children, layout = 'split' }: 
         {lede ? (
           <Reveal i={2}>
             <p className="slide__lede">{lede}</p>
+          </Reveal>
+        ) : null}
+        {methods?.length ? (
+          <Reveal i={2}>
+            <ul className="method-tags" aria-label="Methods used on this slide">
+              {methods.map((m) => (
+                <li key={m} className="method-tags__tag mono">
+                  {m}
+                </li>
+              ))}
+            </ul>
           </Reveal>
         ) : null}
       </header>

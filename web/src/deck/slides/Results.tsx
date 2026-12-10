@@ -16,6 +16,11 @@ export function ResultsSlide() {
   const { active } = useSlide();
   return (
     <SlideFrame
+      methods={[
+        'Contrastive learning (InfoNCE)',
+        'Data augmentation',
+        'Top-10 agreement, held-out artists',
+      ]}
       kicker="Results"
       title="Our first model learned a shortcut. Tempo was too easy to cheat with."
       lede="Two slices of one song always share a tempo, so the head became a tempo detector."

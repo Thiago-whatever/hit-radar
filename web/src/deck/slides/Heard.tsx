@@ -5,6 +5,12 @@ import { hitAuc, hitRateByArtist } from '../stats';
 export function HeardSlide() {
   return (
     <SlideFrame
+      methods={[
+        'Gradient boosting',
+        'Cross-validation grouped by artist',
+        'AUC',
+        'MERT embeddings as features',
+      ]}
       kicker="Heard alike? · Our audio catalog"
       title="Among songs that already sound like hits, real audio adds almost nothing. The artist decides."
       lede="Our 273,676 songs are the popular end of each era. A hit is the top 10% of its decade. Gradient boosting, 5-fold cross-validation with whole artists held out."

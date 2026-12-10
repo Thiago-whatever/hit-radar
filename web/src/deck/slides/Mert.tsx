@@ -6,6 +6,12 @@ import { genreProbe, mert } from '../stats';
 export function MertSlide() {
   return (
     <SlideFrame
+      methods={[
+        'Pretrained transformer (MERT)',
+        't-SNE',
+        'Logistic regression probe',
+        'Split by artist',
+      ]}
       kicker="Turning sound into numbers"
       title="A map of 273,676 songs, by sound alone"
       lede="MERT, an open music model, turns each preview into three 10-second slices and their mean, 768 numbers each, computed on rented GPUs (Modal)."

@@ -7,6 +7,12 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 export function FixSlide() {
   return (
     <SlideFrame
+      methods={[
+        'Tempo-grouped batches',
+        'Hard positives',
+        'Re-ranking',
+        'Simulated degradation test',
+      ]}
       kicker="Results"
       title="The fix worked: genre agreement up, and tempo back as a tie-breaker"
       lede="Head v2 learns sound without the tempo shortcut. Tempo then only re-orders the 50 closest-sounding songs, so the list keeps both."

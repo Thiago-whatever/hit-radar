@@ -3480,3 +3480,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Method tags under a slide's headline ---------- */
+.method-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: clamp(4px, 1dvh, 10px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method-tags__tag {
+  padding: 3px 9px;
+  border: 1px solid rgba(2, 184, 204, 0.45);
+  border-radius: 999px;
+  color: var(--color-signal-teal);
+  font-size: clamp(10px, 1.45dvh, 12px);
+  line-height: 1.4;
+  white-space: nowrap;
+}
