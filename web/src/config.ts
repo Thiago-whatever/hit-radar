@@ -8,12 +8,17 @@ export const SPACE_ID = 'akshayaGPT/beat-recommender';
 export const SEARCH_ENABLED = import.meta.env.VITE_SEARCH_ENABLED === 'true';
 
 /**
- * Optional Hugging Face token for local practice runs (more attempts than the anonymous quota).
- * Only read by `npm run dev`: in a production build `import.meta.env.DEV` is false, so the token
- * is never bundled into the public site.
+ * Optional Hugging Face token for more search attempts.
+ * - `npm run dev` reads VITE_HF_TOKEN (set it in the git-ignored .env.local).
+ * - A production build reads VITE_HF_TOKEN_PUBLIC, which the deploy sets only from the repository
+ *   secret HF_TOKEN_PUBLIC. That token ends up in the public JavaScript, so use it only for a short
+ *   window (for example a presentation), with a read-only token, and revoke it afterwards.
  */
 export const HF_TOKEN: `hf_${string}` | undefined = (() => {
-  const token = import.meta.env.DEV ? import.meta.env.VITE_HF_TOKEN?.trim() : undefined;
+  const raw = import.meta.env.DEV
+    ? import.meta.env.VITE_HF_TOKEN
+    : import.meta.env.VITE_HF_TOKEN_PUBLIC;
+  const token = raw?.trim();
   return token?.startsWith('hf_') ? (token as `hf_${string}`) : undefined;
 })();
 

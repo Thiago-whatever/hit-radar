@@ -43,7 +43,9 @@ variables > Actions > Variables) and re-run the workflow; locally, put it in `we
 - **ZeroGPU quota.** Anonymous visitors share a small daily GPU quota; when it runs out the app shows
   the Space's error message.
 - **More attempts while practicing**: set `VITE_HF_TOKEN=hf_...` in `web/.env.local` (git ignores it).
-  Only `npm run dev` reads it; production builds drop it, so it never reaches the public site.
+  Only `npm run dev` reads it. The public site uses the repository secret `HF_TOKEN_PUBLIC` instead,
+  which is bundled into the public JavaScript: set it only for a short window (a presentation), use a
+  read-only token, then delete the secret, revoke the token and redeploy.
 - **Add to Spotify** needs `VITE_SPOTIFY_CLIENT_ID` (a public Client ID, PKCE, no secret). Create an
   app at developer.spotify.com, add the redirect URIs `http://127.0.0.1:5173/` and
   `https://thiago-whatever.github.io/hit-radar/`, and put the ID in `web/.env.local` and in the
