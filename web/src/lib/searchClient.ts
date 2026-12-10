@@ -1,5 +1,5 @@
 import type * as GradioNamespace from '@gradio/client';
-import { SEARCH_ENABLED, SPACE_ID } from '../config';
+import { HF_TOKEN, SEARCH_ENABLED, SPACE_ID } from '../config';
 import { SearchDisabledError } from './errors';
 import type { Clip, SearchResult } from '../types';
 import { parseResults } from './parseResults';
@@ -15,7 +15,7 @@ function connect() {
   if (!SEARCH_ENABLED) return Promise.reject(new SearchDisabledError());
   connection ??= import('@gradio/client').then(async (gradio) => ({
     gradio,
-    client: await gradio.Client.connect(SPACE_ID),
+    client: await gradio.Client.connect(SPACE_ID, HF_TOKEN ? { token: HF_TOKEN } : undefined),
   }));
   // A failed connection must not be cached, or every retry would fail the same way.
   connection.catch(() => {

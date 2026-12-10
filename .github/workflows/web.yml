@@ -3,9 +3,9 @@ name: web
 on:
   push:
     branches: [main]
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: ["web/**", ".github/workflows/web.yml"]
   pull_request:
-    paths: ['web/**', '.github/workflows/web.yml']
+    paths: ["web/**", ".github/workflows/web.yml"]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,9 @@ jobs:
           VITE_SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
           # Search stays off until the repository variable SEARCH_ENABLED is set to true.
           VITE_SEARCH_ENABLED: ${{ vars.SEARCH_ENABLED }}
+          # Empty unless the secret HF_TOKEN_PUBLIC exists. It is bundled into the public site: set it
+          # only for a short window and revoke the token afterwards.
+          VITE_HF_TOKEN_PUBLIC: ${{ secrets.HF_TOKEN_PUBLIC }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
